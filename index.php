@@ -30,7 +30,7 @@ require_once 'includes/config.php'; // All functions live here
     <div class="container">
         <section class="hero-section">
             <h2>Welcome to Our Inventory System</h2>
-            <p>Manage parole and probation records efficiently and securely. This system is designed for authorized personnel to track, update, and maintain inventory data with the highest standards of confidentiality and accuracy.</p>
+            <p>Efficiently and securely manage parole and probation records with accurate, confidential inventory tracking for authorized personnel.</p>
         </section>
 
         <section class="login-section">
