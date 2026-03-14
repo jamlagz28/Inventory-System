@@ -15,7 +15,7 @@ body {
     background-position: center center;
     background-attachment: fixed;
     background-repeat: no-repeat;
-    filter: brightness(1.2);
+    filter: brightness(0.8) contrast(1.1);
     color: #2c3e50;
     margin: 0;
     padding: 0;
@@ -296,6 +296,361 @@ footer::before {
     transition: all 0.3s ease;
     background: white;
     overflow: hidden;
+}
+
+/* Search section styles for better readability */
+.search-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.search-section h3 {
+    color: #2c3e50;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.search-results {
+    background: rgba(248, 249, 250, 0.9);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.search-results h4 {
+    color: #34495e;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 0.5rem;
+}
+
+.search-results .table {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.search-results .table th {
+    background: linear-gradient(135deg, #34495e, #2c3e50);
+    color: white;
+    font-weight: 600;
+    border: none;
+    padding: 1rem;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.search-results .table td {
+    padding: 1rem;
+    border-bottom: 1px solid #e1e8ed;
+    vertical-align: middle;
+    color: #2c3e50;
+}
+
+.search-results .table tbody tr:hover {
+    background: rgba(52, 152, 219, 0.05);
+    transition: background 0.3s ease;
+}
+
+.search-results .badge {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+/* Status Edit Button */
+.status-edit-btn {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.75rem;
+    line-height: 1;
+    border-radius: 3px;
+    margin-left: 0.5rem;
+}
+
+.status-edit-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Parole Investigation page styles */
+.investigation-details {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.investigation-details .card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    background: rgba(248, 249, 250, 0.9);
+    margin-bottom: 2rem;
+}
+
+.investigation-details .card-header {
+    background: linear-gradient(135deg, #34495e, #2c3e50);
+    color: white;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+    border-bottom: none;
+    padding: 1.5rem;
+}
+
+.investigation-details .card-body {
+    padding: 2rem;
+}
+
+.investigation-details dl.row {
+    margin-bottom: 0;
+}
+
+.investigation-details dt {
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.investigation-details dd {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    padding-left: 0;
+}
+
+/* Add Client Section Styles */
+.add-client-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.add-client-section h3 {
+    color: #2c3e50;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.add-client-section .card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    background: rgba(248, 249, 250, 0.9);
+}
+
+.add-client-section .card-body {
+    padding: 2rem;
+}
+
+.add-client-section .form-label {
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.add-client-section .form-control {
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    padding: 0.75rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.add-client-section .form-control:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    transform: translateY(-1px);
+}
+
+.add-client-section .btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.add-client-section .btn-primary {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    border: none;
+}
+
+.add-client-section .btn-primary:hover {
+    background: linear-gradient(135deg, #2980b9, #21618c);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
+}
+
+.add-client-section .btn-secondary {
+    background: #6c757d;
+    border: none;
+}
+
+.add-client-section .btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+}
+
+.add-investigation-section {
+    background: rgba(248, 249, 250, 0.8);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.add-investigation-section h5 {
+    color: #34495e;
+    font-weight: 600;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.add-investigation-section .form-group {
+    margin-bottom: 1rem;
+}
+
+.add-investigation-section .form-control {
+    border: 2px solid #e1e8ed;
+    border-radius: 6px;
+    padding: 0.6rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.add-investigation-section .form-control:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.add-investigation-section .btn-info {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.add-investigation-section .btn-info:hover {
+    background: linear-gradient(135deg, #138496, #117a8b);
+    transform: translateY(-1px);
+}
+
+/* Investigation Page Styles */
+.investigation-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.investigation-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+.investigation-card .card-header {
+    background: linear-gradient(135deg, #3498db, #2980b9) !important;
+    border-bottom: none;
+    padding: 1.5rem;
+}
+
+.investigation-card .card-header h4 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.investigation-details {
+    padding: 0;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: background 0.3s ease;
+}
+
+.detail-row:hover {
+    background: rgba(52, 152, 219, 0.02);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    flex: 0 0 200px;
+    font-weight: 600;
+    color: #34495e;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.detail-label i {
+    width: 16px;
+    text-align: center;
+}
+
+.detail-value {
+    flex: 1;
+    color: #2c3e50;
+    font-size: 1rem;
+    word-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+    .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .detail-label {
+        flex: none;
+        font-size: 0.9rem;
+    }
+
+    .detail-value {
+        font-size: 0.95rem;
+    }
 }
 
 .dashboard-content .card:hover {

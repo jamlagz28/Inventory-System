@@ -34,7 +34,7 @@ require_once 'includes/config.php'; // All functions (hashPassword, verifyPasswo
 
         <section class="login-section">
             <div class="login-container">
-            <h3>User Registration</h3>
+            <h3>Staff Registration</h3>
             <form method="POST" action="">
                 <div class="form-group">
                     <label for="username">Username</label>
