@@ -50,6 +50,47 @@ function logActivity($userId, $action, $details = '') {
     // ❌ DO NOT close $conn here
 }
 
+// Handle database errors gracefully
+function handleDatabaseError($error, $query = '') {
+    error_log("Database Error: " . $error . " | Query: " . $query);
+    return '<div class="alert alert-danger">A database error occurred. Please try again later.</div>';
+}
+
+// Display user-friendly error message
+function displayError($message) {
+    return '<div class="alert alert-danger">' . htmlspecialchars($message) . '</div>';
+}
+
+// Display success message
+function displaySuccess($message) {
+    return '<div class="alert alert-success">' . htmlspecialchars($message) . '</div>';
+}
+
+// Safe database query execution
+function safeQuery($conn, $query, $params = [], $types = '') {
+    try {
+        if (!empty($params)) {
+            $stmt = $conn->prepare($query);
+            if ($stmt === false) {
+                throw new Exception($conn->error);
+            }
+            $stmt->bind_param($types, ...$params);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            $stmt->close();
+            return $result;
+        } else {
+            $result = $conn->query($query);
+            if ($result === false) {
+                throw new Exception($conn->error);
+            }
+            return $result;
+        }
+    } catch (Exception $e) {
+        return handleDatabaseError($e->getMessage(), $query);
+    }
+}
+
 // Get user role
 function getUserRole($userId) {
     $conn = getDBConnection();
@@ -73,5 +114,37 @@ function hasPermission($userId, $requiredRole) {
     ];
 
     return isset($roleHierarchy[$userRole]) && $roleHierarchy[$userRole] >= $roleHierarchy[$requiredRole];
+}
+
+// Redirect to another URL and stop execution
+function redirect($url) {
+    header('Location: ' . $url);
+    exit();
+}
+
+// Require user to be logged in, otherwise redirect to login page
+function requireLogin() {
+    if (!isLoggedIn()) {
+        redirect('index.php');
+    }
+}
+
+// Get current logged in user data
+function getCurrentUser() {
+    if (!isLoggedIn()) {
+        return null;
+    }
+    return getUserById($_SESSION['user_id']);
+}
+
+function getUserById($userId) {
+    $conn = getDBConnection();
+    $stmt = $conn->prepare("SELECT id, username, email, role FROM users WHERE id = ?");
+    $stmt->bind_param("i", $userId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $user = $result->fetch_assoc();
+    $stmt->close();
+    return $user;
 }
 ?>

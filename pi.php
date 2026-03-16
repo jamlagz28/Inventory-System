@@ -269,7 +269,9 @@ $conn->close();
                 </div>
 
                 <div class="text-center">
-                    <a href="dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
+                    <a href="dashboard.php" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-home me-2"></i>Back to Dashboard
+                    </a>
                 </div>
             </div>
         </section>

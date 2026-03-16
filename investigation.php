@@ -178,8 +178,8 @@ $conn->close();
                 <?php endif; ?>
 
                 <div class="text-center mt-4">
-                    <a href="dashboard.php" class="btn btn-secondary me-2">
-                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    <a href="dashboard.php" class="btn btn-outline-primary btn-lg me-2">
+                        <i class="fas fa-home"></i> Back to Dashboard
                     </a>
                     <?php if ($investigation): ?>
                         <a href="pi.php?client_id=<?php echo $client_id; ?>" class="btn btn-outline-primary me-2">

@@ -287,8 +287,8 @@ $conn->close();
                 </div>
 
                 <div class="text-center">
-                    <a href="dashboard.php" class="btn btn-secondary me-2">
-                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    <a href="dashboard.php" class="btn btn-outline-primary btn-lg me-2">
+                        <i class="fas fa-home"></i> Back to Dashboard
                     </a>
                     <a href="pi.php?client_id=<?php echo $client_id; ?>" class="btn btn-outline-primary">
                         <i class="fas fa-file-alt"></i> View Parole Investigation
